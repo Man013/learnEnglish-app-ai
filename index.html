@@ -347,6 +347,114 @@
 
         </section>
 
+        
+<!-- ESPACE DE CONVERSATION AVEC LE PROFESSEUR IA -->
+<section class="learning-section" id="learningSection" hidden>
+
+    <div class="learning-header">
+        <div>
+            <span class="eyebrow">TON ESPACE PERSONNEL</span>
+            <h2>Pratiquons l'anglais ensemble.</h2>
+            <p>Chaque conversation te rapproche de la maîtrise de l'anglais.</p>
+        </div>
+
+        <button class="close-learning" id="closeLearning" type="button">
+            ✕ Retour
+        </button>
+    </div>
+
+    <div class="learning-layout">
+
+        <!-- PROFIL DU PROFESSEUR -->
+        <aside class="teacher-panel">
+
+            <div class="teacher-avatar">🤖</div>
+
+            <h3>Alex</h3>
+            <span class="teacher-status">● Professeur virtuel</span>
+
+            <p>
+                Hello! I'm Alex. I'm here to help you learn English.
+            </p>
+
+            <div class="level-selector">
+                <label for="studentLevel">Ton niveau d'anglais</label>
+
+                <select id="studentLevel">
+                    <option value="beginner">Débutant (A1–A2)</option>
+                    <option value="intermediate">Intermédiaire (B1–B2)</option>
+                    <option value="advanced">Avancé (C1–C2)</option>
+                </select>
+            </div>
+
+            <div class="teacher-tip">
+                <strong>💡 Conseil pédagogique</strong>
+                <p>
+                    N'aie pas peur de faire des erreurs.
+                    Chaque erreur est une occasion d'apprendre !
+                </p>
+            </div>
+
+        </aside>
+
+        <!-- CONVERSATION -->
+        <div class="chat-panel">
+
+            <div class="chat-header">
+                <div>
+                    <strong>Conversation avec Alex</strong>
+                    <span>Pratique ton anglais à ton rythme</span>
+                </div>
+                <span class="chat-language">ENGLISH</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"
+                 aria-live="polite" aria-label="Messages de la conversation">
+
+                <div class="message assistant-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <strong>Alex</strong>
+                        <p>Hello! 👋 Welcome to your English lesson!</p>
+                        <p>What's your name?</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="chat-notice" id="chatNotice">
+                La connexion au professeur IA sera activée lors
+                de la prochaine étape.
+            </div>
+
+            <form class="chat-form" id="chatForm">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Écris ton message en anglais..."
+                    aria-label="Ton message"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" aria-label="Envoyer le message">
+                    ➤
+                </button>
+
+            </form>
+
+            <p class="chat-footer">
+                Pratique régulièrement pour progresser. ✨
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
     </main>
 
 
