@@ -4,16 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="LearnEnglish App AI - Apprenez l'anglais avec votre professeur intelligent.">
+
     <title>LearnEnglish App AI</title>
+
+    <!-- Polices premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
     <header class="header">
-        <a href="#" class="logo">
-            <span class="logo-icon">🤖</span>
+        <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
             <span>LearnEnglish <strong>AI</strong></span>
         </a>
 
@@ -23,116 +32,227 @@
             <a href="#library">Bibliothèque</a>
         </nav>
 
-        <button class="theme-button" id="themeButton"
-        aria-label="Changer le thème" title="Changer le thème">
-    🌙
-        </button>
+        <button
+            class="theme-button"
+            id="themeButton"
+            aria-label="Activer le thème sombre"
+            title="Changer de thème"
+        >☾</button>
     </header>
 
     <main>
 
+        <!-- HERO -->
         <section class="hero" id="home">
 
             <div class="hero-content">
-                <span class="eyebrow">YOUR PERSONAL AI ENGLISH TEACHER</span>
+
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    YOUR PERSONAL AI ENGLISH TEACHER
+                </div>
 
                 <h1>
-                    Apprends l'anglais
-                    <span>autrement.</span>
+                    L'anglais devient
+                    <span>une expérience.</span>
                 </h1>
 
-                <p>
-                    Discute, écoute, pratique et progresse avec ton
-                    professeur d'anglais intelligent.
-                    Un apprentissage adapté à ton niveau.
+                <p class="hero-description">
+                    Apprends à parler anglais naturellement avec ton
+                    professeur intelligent. Discute, écoute, pratique
+                    et progresse à ton propre rythme.
                 </p>
 
                 <div class="hero-actions">
+
                     <button class="primary-button" id="startButton">
-                        Commencer à apprendre →
+                        Commencer à apprendre
+                        <span>↗</span>
                     </button>
+
                     <a href="#features" class="secondary-button">
                         Découvrir
                     </a>
+
                 </div>
 
                 <div class="hero-note">
-                    ✨ Débutant ou avancé, apprends à ton rythme.
+                    <span>✧</span>
+                    Débutant ou avancé, chaque parcours est unique.
                 </div>
+
             </div>
 
+            <!-- ROBOT -->
             <div class="robot-container">
+
+                <div class="robot-orbit orbit-one"></div>
+                <div class="robot-orbit orbit-two"></div>
                 <div class="robot-glow"></div>
+
+                <div class="robot-label label-top">
+                    <span class="status-dot"></span>
+                    PROFESSEUR EN LIGNE
+                </div>
 
                 <div class="robot-avatar" id="robotAvatar">
                     🤖
                 </div>
 
                 <div class="robot-message">
-                    <span class="status-dot"></span>
-                    Hello! Ready to learn English?
+                    <span class="message-sparkle">✦</span>
+                    <div>
+                        <strong>Hello! 👋</strong>
+                        <p>Ready to learn English today?</p>
+                    </div>
                 </div>
+
+                <div class="floating-word word-one">Hello!</div>
+                <div class="floating-word word-two">Learn ✦</div>
+
             </div>
+
+            <div class="hero-decoration"></div>
 
         </section>
 
+        <!-- FEATURES -->
         <section class="features" id="features">
+
             <div class="section-heading">
-                <span class="eyebrow">LEARNING EXPERIENCE</span>
-                <h2>Tout pour progresser en anglais</h2>
-                <p>Une expérience d'apprentissage complète et personnalisée.</p>
+                <span class="eyebrow">UNE NOUVELLE FAÇON D'APPRENDRE</span>
+                <h2>Tout commence par une conversation.</h2>
+                <p>
+                    Des outils intelligents pour apprendre,
+                    pratiquer et gagner en confiance.
+                </p>
             </div>
 
             <div class="feature-grid">
 
                 <article class="feature-card">
-                    <span class="feature-icon">🎙️</span>
+                    <div class="feature-icon icon-mint">🎙️</div>
+                    <span class="card-number">01 / SPEAKING</span>
                     <h3>Conversation vocale</h3>
-                    <p>Parle avec ton professeur IA et améliore ton anglais.</p>
+                    <p>
+                        Parle avec ton professeur IA et améliore
+                        ton anglais au fil des discussions.
+                    </p>
+                    <span class="card-arrow">↗</span>
                 </article>
 
                 <article class="feature-card">
-                    <span class="feature-icon">🧠</span>
+                    <div class="feature-icon icon-blue">🧠</div>
+                    <span class="card-number">02 / PERSONALIZATION</span>
                     <h3>Niveau intelligent</h3>
-                    <p>Des exercices adaptés à tes compétences.</p>
+                    <p>
+                        Des exercices qui s'adaptent à tes
+                        connaissances et à tes compétences.
+                    </p>
+                    <span class="card-arrow">↗</span>
                 </article>
 
                 <article class="feature-card">
-                    <span class="feature-icon">🎬</span>
+                    <div class="feature-icon icon-peach">🎬</div>
+                    <span class="card-number">03 / DISCOVERY</span>
                     <h3>Leçons multimédias</h3>
-                    <p>Apprends avec des images et des vidéos éducatives.</p>
+                    <p>
+                        Découvre l'anglais avec des images,
+                        des vidéos et des situations réelles.
+                    </p>
+                    <span class="card-arrow">↗</span>
                 </article>
 
                 <article class="feature-card">
-                    <span class="feature-icon">📈</span>
+                    <div class="feature-icon icon-purple">📈</div>
+                    <span class="card-number">04 / PROGRESS</span>
                     <h3>Suivi des progrès</h3>
-                    <p>Découvre tes progrès et tes points à améliorer.</p>
+                    <p>
+                        Visualise tes progrès et découvre
+                        les compétences que tu développes.
+                    </p>
+                    <span class="card-arrow">↗</span>
                 </article>
 
             </div>
         </section>
 
+        <!-- LIBRARY -->
         <section class="library-section" id="library">
-            <div class="section-heading">
-                <span class="eyebrow">ENGLISH LEARNING LIBRARY</span>
-                <h2>Explore ta bibliothèque</h2>
-                <p>Des ressources pour apprendre en situation réelle.</p>
+
+            <div class="library-intro">
+                <div>
+                    <span class="eyebrow">EXPLORE & DISCOVER</span>
+                    <h2>Apprends à travers le monde.</h2>
+                    <p>
+                        Des ressources variées pour enrichir
+                        ton vocabulaire et développer ton anglais.
+                    </p>
+                </div>
+
+                <span class="library-decoration">✳</span>
             </div>
 
             <div class="library-grid">
-                <div class="library-card">🍎 <span>Vocabulary</span></div>
-                <div class="library-card">💬 <span>Conversations</span></div>
-                <div class="library-card">📚 <span>Grammar</span></div>
-                <div class="library-card">🎧 <span>Pronunciation</span></div>
+
+                <div class="library-card library-vocabulary">
+                    <span class="library-emoji">🍎</span>
+                    <div>
+                        <small>01 · WORDS</small>
+                        <strong>Vocabulary</strong>
+                        <span>Découvrir les mots</span>
+                    </div>
+                    <span class="library-arrow">↗</span>
+                </div>
+
+                <div class="library-card library-conversation">
+                    <span class="library-emoji">💬</span>
+                    <div>
+                        <small>02 · SPEAKING</small>
+                        <strong>Conversations</strong>
+                        <span>Parler naturellement</span>
+                    </div>
+                    <span class="library-arrow">↗</span>
+                </div>
+
+                <div class="library-card library-grammar">
+                    <span class="library-emoji">📚</span>
+                    <div>
+                        <small>03 · LEARNING</small>
+                        <strong>Grammar</strong>
+                        <span>Comprendre les règles</span>
+                    </div>
+                    <span class="library-arrow">↗</span>
+                </div>
+
+                <div class="library-card library-pronunciation">
+                    <span class="library-emoji">🎧</span>
+                    <div>
+                        <small>04 · LISTENING</small>
+                        <strong>Pronunciation</strong>
+                        <span>Améliorer son accent</span>
+                    </div>
+                    <span class="library-arrow">↗</span>
+                </div>
+
             </div>
         </section>
 
     </main>
 
-    <footer>
-        <p>© 2026 LearnEnglish App AI — Learn, Speak, Progress.</p>
+    <footer class="footer">
+        <a href="#home" class="footer-logo">
+            ✦ LearnEnglish <strong>AI</strong>
+        </a>
+
+        <p>
+            © 2026 LearnEnglish App AI — Learn, Speak, Progress.
+        </p>
+
+        <span>Made for curious minds ✧</span>
     </footer>
 
     <script src="js/app.js"></script>
+
 </body>
 </html>
