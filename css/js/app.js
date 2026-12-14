@@ -9,22 +9,26 @@ const themeButton = document.getElementById("themeButton");
 const startButton = document.getElementById("startButton");
 const robotAvatar = document.getElementById("robotAvatar");
 
+const learningSection = document.getElementById("learningSection");
+const closeLearning = document.getElementById("closeLearning");
+
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
+
 
 /* =========================================
    GESTION DU THÈME
    ========================================= */
 
-// Fonction pour appliquer le thème
 function applyTheme(theme) {
 
     const darkMode = theme === "dark";
 
     document.body.classList.toggle("dark", darkMode);
 
-    // Icône uniquement
     themeButton.textContent = darkMode ? "☀" : "☾";
 
-    // Accessibilité
     themeButton.setAttribute(
         "aria-label",
         darkMode
@@ -44,11 +48,7 @@ function applyTheme(theme) {
         String(darkMode)
     );
 
-    // Mémoriser le choix
-    localStorage.setItem(
-        "learnenglish-theme",
-        theme
-    );
+    localStorage.setItem("learnenglish-theme", theme);
 }
 
 
@@ -58,7 +58,7 @@ const savedTheme = localStorage.getItem("learnenglish-theme");
 applyTheme(savedTheme === "dark" ? "dark" : "light");
 
 
-// Écouter le clic sur le bouton
+// Changer de thème
 themeButton.addEventListener("click", () => {
 
     const darkMode = document.body.classList.contains("dark");
@@ -69,23 +69,105 @@ themeButton.addEventListener("click", () => {
 
 
 /* =========================================
-   BOUTON COMMENCER À APPRENDRE
+   OUVRIR L'ESPACE D'APPRENTISSAGE
    ========================================= */
 
 startButton.addEventListener("click", () => {
 
-    alert(
-        "Bienvenue sur LearnEnglish App AI !\n\n" +
-        "Ton professeur intelligent se prépare à te recevoir. " +
-        "L'espace d'apprentissage sera bientôt disponible."
-    );
+    learningSection.hidden = false;
 
-    // Animation de bienvenue du professeur
     robotAvatar.textContent = "👋";
 
     robotAvatar.setAttribute(
         "aria-label",
         "Ton professeur virtuel te salue"
     );
+
+    learningSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    setTimeout(() => {
+        chatInput.focus();
+    }, 500);
+
+});
+
+
+// Retour à l'accueil
+closeLearning.addEventListener("click", () => {
+
+    learningSection.hidden = true;
+
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+/* =========================================
+   AFFICHAGE DES MESSAGES
+   ========================================= */
+
+function addMessage(text, sender) {
+
+    const message = document.createElement("div");
+
+    message.className = sender === "user"
+        ? "message user-message"
+        : "message assistant-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.textContent = sender === "user" ? "👤" : "🤖";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const name = document.createElement("strong");
+    name.textContent = sender === "user" ? "Toi" : "Alex";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+
+    content.appendChild(name);
+    content.appendChild(paragraph);
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+
+/* =========================================
+   ENVOI DES MESSAGES
+   ========================================= */
+
+chatForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message) return;
+
+    // Afficher le message de l'étudiant
+    addMessage(message, "user");
+
+    // Vider le champ
+    chatInput.value = "";
+
+    // Information temporaire
+    const notice = document.getElementById("chatNotice");
+
+    notice.textContent =
+        "Ton message est bien affiché. La connexion au professeur IA sera ajoutée lors de la prochaine étape.";
+
+    chatInput.focus();
 
 });
