@@ -1694,3 +1694,8 @@ button:focus-visible {
     font-weight: 700;
     cursor: pointer;
 }
+
+/* Affichage exclusif de la page de connexion */
+body.auth-open main > section:not(#authSection) {
+    display: none !important;
+}
