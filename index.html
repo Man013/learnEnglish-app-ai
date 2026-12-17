@@ -35,6 +35,13 @@
             <a href="#home">Accueil</a>
             <a href="#features">Nos fonctionnalités</a>
             <a href="#library">Bibliothèque</a>
+            <button
+            class="auth-nav-button"
+            id="openAuthButton"
+            type="button"
+            >
+                Se connecter
+            </button>
         </nav>
 
         <button
@@ -50,6 +57,99 @@
     </header>
 
     <main>
+        
+<!-- ESPACE DE CONNEXION LEARN ENGLISH APP AI -->
+<section class="auth-section" id="authSection" hidden>
+
+    <div class="auth-card">
+
+        <!-- PARTIE VISUELLE -->
+        <div class="auth-visual">
+
+            <div class="auth-brand">
+                <span class="auth-brand-icon">🤖</span>
+                <span>Learn English <strong>AI</strong></span>
+            </div>
+
+            <div>
+                <div class="auth-robot">🤖</div>
+
+                <h2>Apprendre l'anglais devient une expérience.</h2>
+
+                <p>
+                    Retrouve ton professeur virtuel et poursuis
+                    ton parcours d'apprentissage à ton rythme.
+                </p>
+            </div>
+
+            <p>Apprendre. Parler. Progresser. ✨</p>
+
+        </div>
+
+        <!-- FORMULAIRE -->
+        <div class="auth-form-area">
+
+            <button
+                type="button"
+                id="closeAuthButton"
+                aria-label="Fermer la connexion"
+                style="align-self:flex-end; border:0; background:none; color:var(--muted); cursor:pointer;"
+            >
+                ✕
+            </button>
+
+            <h1 id="authTitle">Heureux de vous retrouver !</h1>
+
+            <p class="auth-subtitle" id="authSubtitle">
+                Connectez-vous pour retrouver votre espace d'apprentissage.
+            </p>
+
+            <form class="auth-form" id="loginForm">
+
+                <div class="auth-field">
+                    <label for="loginEmail">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="exemple@email.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Se connecter →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Vous n'avez pas de compte ?
+                <br>
+                <button type="button" id="showSignupButton">
+                    S'inscrire à Learn English App AI
+                </button>
+            </div>
+
+            <p class="auth-message" id="authMessage" aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
 
         <!-- SECTION PRINCIPALE -->
         <section class="hero" id="home">
