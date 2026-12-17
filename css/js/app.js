@@ -1,5 +1,9 @@
 import { auth, db } from "./firebase.js";
 
+import {
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 /* =========================================
    LEARNENGLISH APP AI
    APPLICATION JAVASCRIPT
@@ -210,4 +214,68 @@ showSignupButton.addEventListener("click", () => {
     authMessage.textContent =
         "L'inscription est réservée aux personnes invitées par l'administrateur. Le formulaire d'inscription sera bientôt disponible.";
 });
+
+
+/* =========================================
+   CONNEXION AVEC FIREBASE AUTHENTICATION
+   ========================================= */
+
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const authMessage = document.getElementById("authMessage");
+    const submitButton = loginForm.querySelector("button[type='submit']");
+
+    authMessage.textContent = "Connexion en cours...";
+    submitButton.disabled = true;
+
+    try {
+
+        const userCredential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        authMessage.textContent =
+            "Authentification réussie ! Vérification de votre autorisation d'accès à venir.";
+
+        console.log(
+            "Utilisateur authentifié :",
+            userCredential.user.email
+        );
+
+    } catch (error) {
+
+        console.error("Erreur de connexion :", error.code);
+
+        if (
+            error.code === "auth/invalid-credential" ||
+            error.code === "auth/wrong-password" ||
+            error.code === "auth/user-not-found"
+        ) {
+            authMessage.textContent =
+                "Adresse e-mail ou mot de passe incorrect.";
+        } else if (error.code === "auth/too-many-requests") {
+            authMessage.textContent =
+                "Trop de tentatives. Réessayez plus tard.";
+        } else {
+            authMessage.textContent =
+                "Une erreur est survenue. Vérifiez votre connexion internet.";
+        }
+
+    } finally {
+
+        submitButton.disabled = false;
+
+    }
+
+});
+
 
