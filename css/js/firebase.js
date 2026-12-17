@@ -18,3 +18,5 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 export { app, auth, db };
+
+console.log("Firebase est initialisé :", !!auth, !!db);
