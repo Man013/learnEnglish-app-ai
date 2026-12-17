@@ -1458,3 +1458,226 @@ button:focus-visible {
         padding: 12px;
     }
 }
+
+
+/* =========================================
+   CONNEXION ET INSCRIPTION — PREMIUM
+   ========================================= */
+
+.auth-section {
+    min-height: calc(100vh - 78px);
+    padding: 65px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(152, 97, 223, .14), transparent 38%),
+        radial-gradient(ellipse at 85% 80%, rgba(36, 100, 245, .12), transparent 38%),
+        var(--background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 25px 80px rgba(36, 20, 68, .13);
+}
+
+.auth-visual {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background:
+        radial-gradient(circle at 70% 35%, rgba(180, 130, 255, .32), transparent 40%),
+        linear-gradient(145deg, #180b35, #34205f 60%, #172b62);
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.auth-brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(255,255,255,.12);
+    font-size: 25px;
+}
+
+.auth-robot {
+    margin: 25px 0;
+    text-align: center;
+    font-size: clamp(100px, 15vw, 165px);
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,.3));
+    animation: floating 3.5s ease-in-out infinite;
+}
+
+.auth-visual h2 {
+    margin-bottom: 14px;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.auth-visual p {
+    color: #d6c9ee;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.auth-form-area {
+    padding: 55px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-form-area h1 {
+    margin-bottom: 10px;
+    font-size: clamp(27px, 3vw, 34px);
+    letter-spacing: -1.5px;
+}
+
+.auth-subtitle {
+    margin-bottom: 32px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auth-field input {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.auth-field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(152, 97, 223, .12);
+}
+
+.auth-submit {
+    min-height: 54px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #a66ce9, #6858ed);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(132, 81, 224, .27);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(132, 81, 224, .38);
+}
+
+.auth-switch {
+    margin-top: 27px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.auth-switch button {
+    border: none;
+    background: none;
+    color: var(--primary-dark);
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-message {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+    .auth-section {
+        min-height: auto;
+        padding: 30px 5%;
+    }
+
+    .auth-card {
+        max-width: 500px;
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 220px;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .auth-brand {
+        justify-content: center;
+    }
+
+    .auth-robot {
+        margin: 12px 0;
+        font-size: 85px;
+    }
+
+    .auth-visual h2 {
+        font-size: 23px;
+    }
+
+    .auth-visual p {
+        font-size: 12px;
+    }
+
+    .auth-form-area {
+        padding: 35px 25px;
+    }
+}
+
