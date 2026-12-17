@@ -1681,3 +1681,16 @@ button:focus-visible {
     }
 }
 
+.auth-section[hidden] {
+    display: none !important;
+}
+
+.auth-nav-button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 19px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
