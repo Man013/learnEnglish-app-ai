@@ -172,3 +172,42 @@ chatForm.addEventListener("submit", (event) => {
     chatInput.focus();
 
 });
+
+
+/* =========================================
+   NAVIGATION CONNEXION
+   ========================================= */
+
+const authSection = document.getElementById("authSection");
+const openAuthButton = document.getElementById("openAuthButton");
+const closeAuthButton = document.getElementById("closeAuthButton");
+const showSignupButton = document.getElementById("showSignupButton");
+const authMessage = document.getElementById("authMessage");
+
+function openAuthPage() {
+    authSection.hidden = false;
+    document.body.classList.add("auth-open");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function closeAuthPage() {
+    authSection.hidden = true;
+    document.body.classList.remove("auth-open");
+
+    document.getElementById("home").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+openAuthButton.addEventListener("click", openAuthPage);
+closeAuthButton.addEventListener("click", closeAuthPage);
+
+showSignupButton.addEventListener("click", () => {
+    authMessage.textContent =
+        "L'inscription est réservée aux personnes invitées par l'administrateur. Le formulaire d'inscription sera bientôt disponible.";
+});
+
