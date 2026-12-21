@@ -1,0 +1,9 @@
+name = "learnenglish-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-21"
+
+[[federated_credentials]]
+binding = "GOOGLE_CLOUD"
+provider = "gcp"
+workload_identity_provider = "projects/219511305125/locations/global/workloadIdentityPools/cloudflare-pool/providers/cloudflare"
+service_account = "firebase-adminsdk-fbsvc@learn-english-app-ia.iam.gserviceaccount.com"
