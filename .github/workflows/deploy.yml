@@ -15,6 +15,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      
+      - name: Vérifier le jeton Cloudflare
+        run: |
+          RESPONSE=$(curl -sS \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            https://api.cloudflare.com/client/v4/user/tokens/verify)
+          echo "$RESPONSE" | jq -e '.success == true' > /dev/null
+          echo "Jeton Cloudflare valide."
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
