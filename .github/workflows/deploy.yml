@@ -27,16 +27,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       
+      
       - name: Vérifier l'accès au Worker
         run: |
-          RESPONSE=$(curl -sS \
+          HTTP_CODE=$(curl -sS -o response.txt -w "%{http_code}" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/learnenglish-api")
 
-          echo "$RESPONSE" | jq '{success, errors}'
+          echo "Code HTTP : $HTTP_CODE"
+          echo "Réponse Cloudflare :"
+          head -c 2000 response.txt
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: bf48f4dc58beac16b3caaa2f1741eb18      
+          CLOUDFLARE_ACCOUNT_ID: bf48f4dc58beac16b3caaa2f1741eb18
+     
 
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
