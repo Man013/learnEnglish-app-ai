@@ -41,6 +41,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: bf48f4dc58beac16b3caaa2f1741eb18
      
+      - name: Vérifier l'accès aux versions
+        run: |
+          HTTP_CODE=$(curl -sS -o versions.txt -w "%{http_code}" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/learnenglish-api/versions")
+
+          echo "Code HTTP versions : $HTTP_CODE"
+          head -c 2000 versions.txt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: bf48f4dc58beac16b3caaa2f1741eb18
 
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
