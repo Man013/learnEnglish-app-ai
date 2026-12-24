@@ -188,6 +188,9 @@ logoutButton.addEventListener("click", async () => {
         learningSection.hidden = true;
         authSection.hidden = true;
 
+        document.getElementById("loginEmail").value = "";
+        document.getElementById("loginPassword").value = "";
+
         document.body.classList.remove("auth-open");
 
         authMessage.textContent = "Tu as été déconnecté avec succès.";
