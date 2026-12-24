@@ -170,6 +170,43 @@ closeLearning.addEventListener("click", () => {
 
 });
 
+/* =========================================
+   DÉCONNEXION FIREBASE
+   ========================================= */
+
+const logoutButton = document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        currentUser = null;
+        isAdmin = false;
+
+        learningSection.hidden = true;
+        authSection.hidden = true;
+
+        document.body.classList.remove("auth-open");
+
+        authMessage.textContent = "Tu as été déconnecté avec succès.";
+
+        document.getElementById("home").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        console.error("Erreur de déconnexion :", error);
+
+        authMessage.textContent =
+            "La déconnexion a échoué. Réessaie.";
+
+    }
+
+});
+
 
 /* =========================================
    AFFICHAGE DES MESSAGES
