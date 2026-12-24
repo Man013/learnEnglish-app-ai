@@ -301,13 +301,37 @@ loginForm.addEventListener("submit", async (event) => {
             password
         );
 
-        authMessage.textContent =
-            "Authentification réussie ! Vérification de votre autorisation d'accès à venir.";
+        currentUser = userCredential.user;
 
-        console.log(
-            "Utilisateur authentifié :",
-            userCredential.user.email
-        );
+const tokenResult = await currentUser.getIdTokenResult(true);
+
+isAdmin = tokenResult.claims.admin === true;
+
+if (!isAdmin) {
+
+    authMessage.textContent =
+        "Connexion réussie, mais ton compte n'est pas autorisé à accéder à cet espace.";
+
+    return;
+}
+
+authMessage.textContent = "Bienvenue, administrateur !";
+
+authSection.hidden = true;
+document.body.classList.remove("auth-open");
+
+learningSection.hidden = false;
+
+robotAvatar.textContent = "👋";
+
+learningSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
+
+setTimeout(() => {
+    chatInput.focus();
+}, 500);
 
     } catch (error) {
 
