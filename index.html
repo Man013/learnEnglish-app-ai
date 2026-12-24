@@ -26,23 +26,39 @@
     <!-- NAVIGATION -->
     <header class="header">
 
-        <a href="#home" class="logo" aria-label="LearnEnglish AI - Accueil">
-            <span class="logo-icon">✦</span>
-            <span>LearnEnglish <strong>AI</strong></span>
-        </a>
+    <a href="#home" class="logo" aria-label="LearnEnglish AI - Accueil">
+        <span class="logo-icon">✦</span>
+        <span>LearnEnglish <strong>AI</strong></span>
+    </a>
 
-        <nav class="navigation" aria-label="Navigation principale">
-            <a href="#home">Accueil</a>
-            <a href="#features">Nos fonctionnalités</a>
-            <a href="#library">Bibliothèque</a>
-            <button
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="mainNavigation"
+    >
+        ☰
+    </button>
+
+    <nav
+        class="navigation"
+        id="mainNavigation"
+        aria-label="Navigation principale"
+    >
+        <a href="#home">Accueil</a>
+        <a href="#features">Nos fonctionnalités</a>
+        <a href="#library">Bibliothèque</a>
+
+        <button
             class="auth-nav-button"
             id="openAuthButton"
             type="button"
-            >
-                Se connecter
-            </button>
-        </nav>
+        >
+            Se connecter
+        </button>
+    </nav>
 
         <button
             class="theme-button"
