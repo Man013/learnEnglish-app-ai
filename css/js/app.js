@@ -78,6 +78,48 @@ themeButton.addEventListener("click", () => {
    OUVRIR L'ESPACE D'APPRENTISSAGE
    ========================================= */
 
+/* =========================================
+   SURVEILLANCE DE LA CONNEXION FIREBASE
+   ========================================= */
+
+let currentUser = null;
+let isAdmin = false;
+
+onAuthStateChanged(auth, async (user) => {
+
+    currentUser = user;
+    isAdmin = false;
+
+    if (!user) {
+        return;
+    }
+
+    try {
+
+        const tokenResult = await user.getIdTokenResult();
+
+        isAdmin = tokenResult.claims.admin === true;
+
+        console.log(
+            "Utilisateur connecté :",
+            user.email,
+            "| Administrateur :",
+            isAdmin
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Vérification des autorisations impossible :",
+            error
+        );
+
+        isAdmin = false;
+
+    }
+
+});
+
 startButton.addEventListener("click", () => {
 
     learningSection.hidden = false;
