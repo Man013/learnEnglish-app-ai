@@ -1699,3 +1699,89 @@ button:focus-visible {
 body.auth-open main > section:not(#authSection) {
     display: none !important;
 }
+
+/* =========================================
+   MENU MOBILE — LEARNENGLISH APP AI
+   ========================================= */
+
+/* Bouton hamburger caché sur ordinateur */
+.menu-toggle {
+    display: none;
+}
+
+/* Navigation mobile */
+@media (max-width: 760px) {
+
+    .header {
+        position: relative;
+        z-index: 100;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 12px;
+
+        background: #241344;
+        color: white;
+
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 5%;
+        width: 90%;
+
+        padding: 20px;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        background: #170d2d;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 18px;
+
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+
+        z-index: 200;
+    }
+
+    .navigation.is-open {
+        display: flex;
+    }
+
+    .navigation a,
+    .navigation .auth-nav-button {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        min-height: 48px;
+
+        padding: 12px 15px;
+
+        border-radius: 10px;
+        text-decoration: none;
+        text-align: left;
+    }
+
+    .navigation a:hover,
+    .navigation .auth-nav-button:hover {
+        background: rgba(255,255,255,0.10);
+    }
+
+}
