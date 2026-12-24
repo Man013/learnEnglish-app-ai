@@ -23,6 +23,41 @@ const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const chatMessages = document.getElementById("chatMessages");
 
+/* MENU MOBILE */
+const menuToggle = document.getElementById("menuToggle");
+const mainNavigation = document.getElementById("mainNavigation");
+
+if (menuToggle && mainNavigation) {
+
+    function closeMobileMenu() {
+        mainNavigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+        menuToggle.textContent = "☰";
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = mainNavigation.classList.toggle("is-open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Fermer le menu" : "Ouvrir le menu"
+        );
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    mainNavigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+    });
+
+    const mobileAuthButton = mainNavigation.querySelector("#openAuthButton");
+
+    if (mobileAuthButton) {
+        mobileAuthButton.addEventListener("click", closeMobileMenu);
+    }
+}
+
 
 /* =========================================
    GESTION DU THÈME
