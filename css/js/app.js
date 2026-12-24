@@ -122,6 +122,22 @@ onAuthStateChanged(auth, async (user) => {
 
 startButton.addEventListener("click", () => {
 
+    if (!currentUser) {
+        authMessage.textContent =
+            "Connecte-toi pour accéder à ton espace d'apprentissage.";
+
+        openAuthPage();
+        return;
+    }
+
+    if (!isAdmin) {
+        authMessage.textContent =
+            "Ton compte ne possède pas encore l'autorisation d'accès.";
+
+        openAuthPage();
+        return;
+    }
+
     learningSection.hidden = false;
 
     robotAvatar.textContent = "👋";
@@ -141,7 +157,6 @@ startButton.addEventListener("click", () => {
     }, 500);
 
 });
-
 
 // Retour à l'accueil
 closeLearning.addEventListener("click", () => {
