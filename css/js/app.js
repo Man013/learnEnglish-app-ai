@@ -266,39 +266,35 @@ closeLearning.addEventListener("click", () => {
 
 const logoutButton = document.getElementById("logoutButton");
 
-logoutButton.addEventListener("click", async () => {
-
+// DÉCONNEXION
+async function handleLogout() {
     try {
-
         await signOut(auth);
 
         currentUser = null;
         isAdmin = false;
 
-        learningSection.hidden = true;
-        authSection.hidden = true;
-
         document.getElementById("loginEmail").value = "";
         document.getElementById("loginPassword").value = "";
 
+        authSection.hidden = true;
         document.body.classList.remove("auth-open");
 
-        authMessage.textContent = "Tu as été déconnecté avec succès.";
+        authMessage.textContent =
+            "Tu as été déconnecté avec succès.";
 
-        document.getElementById("home").scrollIntoView({
-            behavior: "smooth"
-        });
+        showPublicHome();
 
     } catch (error) {
-
         console.error("Erreur de déconnexion :", error);
 
         authMessage.textContent =
             "La déconnexion a échoué. Réessaie.";
-
     }
+}
 
-});
+logoutButton.addEventListener("click", handleLogout);
+dashboardLogoutButton.addEventListener("click", handleLogout);
 
 
 /* =========================================
