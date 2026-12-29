@@ -2583,3 +2583,82 @@ body.auth-open main > section:not(#authSection) {
     }
 }
 
+/* =====================================
+   MENU RESPONSIVE DU DASHBOARD
+===================================== */
+
+/* Ordinateur : navigation permanente */
+.dashboard-menu-toggle {
+    display: none;
+}
+
+/* Tablettes et téléphones */
+@media (max-width: 900px) {
+
+    .dashboard-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 12px;
+
+        background: #241344;
+        color: white;
+
+        font-size: 24px;
+        cursor: pointer;
+
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1001;
+    }
+
+    .dashboard-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 280px;
+        height: 100vh;
+
+        z-index: 1000;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        overflow-y: auto;
+    }
+
+    .dashboard-sidebar.active {
+        transform: translateX(0);
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-main,
+    .dashboard-right {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+
+    .dashboard-menu-toggle {
+        top: 14px;
+        left: 14px;
+    }
+
+    .dashboard-sidebar {
+        width: min(280px, 85vw);
+    }
+}
+
