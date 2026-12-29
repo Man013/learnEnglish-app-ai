@@ -23,6 +23,16 @@ const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
 const chatMessages = document.getElementById("chatMessages");
 
+// TABLEAU DE BORD DE L'ÉLÈVE
+const dashboardSection = document.getElementById("dashboardSection");
+const dashboardLogoutButton = document.getElementById("dashboardLogoutButton");
+const openChatFromDashboard = document.getElementById("openChatFromDashboard");
+
+// Sections de la page d'accueil
+const homeSection = document.getElementById("home");
+const featuresSection = document.getElementById("features");
+const librarySection = document.getElementById("library");
+
 /* MENU MOBILE */
 const menuToggle = document.getElementById("menuToggle");
 const mainNavigation = document.getElementById("mainNavigation");
