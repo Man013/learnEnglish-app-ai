@@ -35,14 +35,16 @@ const librarySection = document.getElementById("library");
 
 // AFFICHER LE TABLEAU DE BORD
 function showDashboard() {
-    homeSection.hidden = true;
+    homeSection.hidden = false;
+    homeSection.classList.add("dashboard-mode");
+
     featuresSection.hidden = true;
     librarySection.hidden = true;
     learningSection.hidden = true;
 
     dashboardSection.hidden = false;
 
-    dashboardSection.scrollIntoView({
+    homeSection.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
@@ -54,6 +56,8 @@ function showPublicHome() {
     learningSection.hidden = true;
 
     homeSection.hidden = false;
+    homeSection.classList.remove("dashboard-mode");
+
     featuresSection.hidden = false;
     librarySection.hidden = false;
 
