@@ -440,12 +440,23 @@
         <!-- BARRE LATÉRALE -->
         <aside class="dashboard-sidebar">
 
+            <button
+    type="button"
+    class="dashboard-menu-toggle"
+    id="dashboardMenuToggle"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="dashboardNavigation"
+>
+    ☰
+</button>
+
             <div class="dashboard-brand">
                 <span class="brand-icon">✦</span>
                 <span>LearnEnglish <strong>AI</strong></span>
             </div>
 
-            <nav class="dashboard-nav">
+            <nav class="dashboard-nav" id="dashboardNavigation">
                 <a href="#dashboardSection" class="active">
                     🏠 Tableau de bord
                 </a>
