@@ -63,6 +63,21 @@ function showPublicHome() {
     });
 }
 
+// OUVRIR LA CONVERSATION AVEC ALEX
+openChatFromDashboard.addEventListener("click", () => {
+    dashboardSection.hidden = true;
+    learningSection.hidden = false;
+
+    learningSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    setTimeout(() => {
+        chatInput.focus();
+    }, 500);
+});
+
 /* MENU MOBILE */
 const menuToggle = document.getElementById("menuToggle");
 const mainNavigation = document.getElementById("mainNavigation");
