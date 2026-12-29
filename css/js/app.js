@@ -455,13 +455,6 @@ const tokenResult = await currentUser.getIdTokenResult(true);
 
 isAdmin = tokenResult.claims.admin === true;
 
-if (!isAdmin) {
-
-    authMessage.textContent =
-        "Connexion réussie, mais ton compte n'est pas autorisé à accéder à cet espace.";
-
-    return;
-}
 
 authMessage.textContent = "Bienvenue dans ton espace d'apprentissage !";
 authSection.hidden = true;
