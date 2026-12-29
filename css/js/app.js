@@ -33,6 +33,36 @@ const homeSection = document.getElementById("home");
 const featuresSection = document.getElementById("features");
 const librarySection = document.getElementById("library");
 
+// AFFICHER LE TABLEAU DE BORD
+function showDashboard() {
+    homeSection.hidden = true;
+    featuresSection.hidden = true;
+    librarySection.hidden = true;
+    learningSection.hidden = true;
+
+    dashboardSection.hidden = false;
+
+    dashboardSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// REVENIR À L'ACCUEIL PUBLIC
+function showPublicHome() {
+    dashboardSection.hidden = true;
+    learningSection.hidden = true;
+
+    homeSection.hidden = false;
+    featuresSection.hidden = false;
+    librarySection.hidden = false;
+
+    homeSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
 /* MENU MOBILE */
 const menuToggle = document.getElementById("menuToggle");
 const mainNavigation = document.getElementById("mainNavigation");
