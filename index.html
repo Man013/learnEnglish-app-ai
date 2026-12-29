@@ -464,57 +464,280 @@
         </section>
 
 <!-- TABLEAU DE BORD DE L'ÉLÈVE -->
+<!-- NOUVEAU TABLEAU DE BORD LEARNENGLISH AI -->
 <section class="dashboard-section" id="dashboardSection" hidden>
 
-    <div class="dashboard-header">
-        <div>
-            <span class="eyebrow">MON ESPACE PERSONNEL</span>
-            <h1>Bienvenue dans ton espace d'apprentissage ! 👋</h1>
-            <p>Prêt à progresser en anglais avec Alex ?</p>
+    <div class="dashboard-layout">
+
+        <!-- BARRE LATÉRALE -->
+        <aside class="dashboard-sidebar">
+
+            <div class="dashboard-brand">
+                <span class="brand-icon">✦</span>
+                <span>LearnEnglish <strong>AI</strong></span>
+            </div>
+
+            <nav class="dashboard-nav">
+                <a href="#dashboardSection" class="active">
+                    🏠 Tableau de bord
+                </a>
+                <a href="#dashboardTrainings">🎓 Cours</a>
+                <a href="#dashboardSkills">📚 Bibliothèque</a>
+                <a href="#dashboardTrainings">📝 Exercices</a>
+                <a href="#learningSection">💬 Conversation avec Alex</a>
+            </nav>
+
+            <div class="dashboard-sidebar-card">
+                <span>📈</span>
+                <h3>Apprendre, c'est progresser !</h3>
+                <p>Chaque jour est une nouvelle occasion de pratiquer.</p>
+            </div>
+
+        </aside>
+
+        <!-- CONTENU CENTRAL -->
+        <div class="dashboard-main">
+
+            <!-- EN-TÊTE -->
+            <div class="dashboard-topbar">
+                <div>
+                    <span class="dashboard-eyebrow">MON ESPACE PERSONNEL</span>
+                    <h1>Bienvenue ! 👋</h1>
+                    <p>Prêt à progresser en anglais avec Alex ?</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="dashboard-logout"
+                    id="dashboardLogoutButton"
+                >
+                    Se déconnecter ↗
+                </button>
+            </div>
+
+            <!-- PROFESSEUR ALEX -->
+            <div class="dashboard-teacher-banner">
+
+                <div class="dashboard-teacher-robot">🤖</div>
+
+                <div class="dashboard-teacher-content">
+                    <span class="dashboard-online">
+                        <span></span> PROFESSEUR DISPONIBLE
+                    </span>
+
+                    <h2>Ton professeur Alex est prêt !</h2>
+
+                    <p>
+                        Pratique l'anglais, pose tes questions
+                        et progresse à ton rythme.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="openChatFromDashboard"
+                    >
+                        💬 Discuter avec Alex →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- STATISTIQUES -->
+            <div class="dashboard-stats">
+
+                <article class="dashboard-stat stat-purple">
+                    <span>🎓</span>
+                    <p>Niveau actuel</p>
+                    <strong>À définir</strong>
+                    <small>Ton niveau d'anglais</small>
+                </article>
+
+                <article class="dashboard-stat stat-blue">
+                    <span>✓</span>
+                    <p>Leçons terminées</p>
+                    <strong>—</strong>
+                    <small>Ton apprentissage</small>
+                </article>
+
+                <article class="dashboard-stat stat-green">
+                    <span>◷</span>
+                    <p>Temps d'apprentissage</p>
+                    <strong>—</strong>
+                    <small>Ton temps de pratique</small>
+                </article>
+
+                <article class="dashboard-stat stat-orange">
+                    <span>↗</span>
+                    <p>Ta progression</p>
+                    <strong>—</strong>
+                    <small>Tes progrès en anglais</small>
+                </article>
+
+            </div>
+
+            <!-- PROGRESSION -->
+            <section class="dashboard-panel dashboard-progress">
+
+                <div class="dashboard-panel-heading">
+                    <div>
+                        <span class="dashboard-section-icon">📊</span>
+                        <h2>Ma progression</h2>
+                    </div>
+                    <span class="dashboard-period">Suivi hebdomadaire</span>
+                </div>
+
+                <div class="dashboard-chart-placeholder">
+                    <div class="chart-line">
+                        <span>100 %</span>
+                        <span>75 %</span>
+                        <span>50 %</span>
+                        <span>25 %</span>
+                        <span>0 %</span>
+                    </div>
+
+                    <div class="chart-empty">
+                        <span>📈</span>
+                        <strong>Ton parcours commence ici !</strong>
+                        <p>
+                            Tes résultats apparaîtront ici
+                            au fur et à mesure de tes apprentissages.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ENTRAÎNEMENTS -->
+            <section
+                class="dashboard-panel dashboard-trainings"
+                id="dashboardTrainings"
+            >
+
+                <div class="dashboard-panel-heading">
+                    <div>
+                        <span class="dashboard-section-icon">✦</span>
+                        <h2>Mes entraînements</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-training-grid">
+
+                    <article class="training-card training-purple">
+                        <span>📖</span>
+                        <h3>Vocabulaire</h3>
+                        <p>Enrichir tes mots anglais</p>
+                    </article>
+
+                    <article class="training-card training-blue">
+                        <span>🎧</span>
+                        <h3>Écoute</h3>
+                        <p>Comprendre l'anglais</p>
+                    </article>
+
+                    <article class="training-card training-orange">
+                        <span>📝</span>
+                        <h3>Grammaire</h3>
+                        <p>Réviser les règles</p>
+                    </article>
+
+                    <article class="training-card training-green">
+                        <span>🏆</span>
+                        <h3>Quiz</h3>
+                        <p>Tester tes connaissances</p>
+                    </article>
+
+                </div>
+
+            </section>
+
         </div>
-        <div class="dashboard-header-actions">
-    <button
-        type="button"
-        class="close-learning"
-        id="dashboardLogoutButton"
-    >
-        Se déconnecter
-    </button>
 
-</div>
-    </div>
+        <!-- PANNEAU DROIT -->
+        <aside class="dashboard-right">
 
-    <div class="dashboard-grid">
+            <div class="dashboard-profile">
 
-        <article class="dashboard-card">
-            <span class="dashboard-icon">🤖</span>
-            <h3>Mon professeur Alex</h3>
-            <p>Discute en anglais et améliore ton expression.</p>
-            <button type="button" id="openChatFromDashboard">
-                Commencer à discuter →
-            </button>
-        </article>
+                <div class="dashboard-profile-heading">
+                    <div class="dashboard-profile-avatar">👤</div>
+                    <div>
+                        <h2>Mon profil</h2>
+                        <p>Bienvenue dans ton espace !</p>
+                    </div>
+                </div>
 
-        <article class="dashboard-card">
-            <span class="dashboard-icon">📚</span>
-            <h3>Mes exercices</h3>
-            <p>Entraîne-toi avec des activités adaptées à ton niveau.</p>
-            <span class="dashboard-status">Bientôt disponible</span>
-        </article>
+                <div class="dashboard-level">
+                    <span>TON NIVEAU</span>
+                    <strong>À définir</strong>
+                </div>
 
-        <article class="dashboard-card">
-            <span class="dashboard-icon">🎧</span>
-            <h3>Ma bibliothèque</h3>
-            <p>Découvre des dialogues, des audios et des supports illustrés.</p>
-            <span class="dashboard-status">Bientôt disponible</span>
-        </article>
+            </div>
 
-        <article class="dashboard-card">
-            <span class="dashboard-icon">📈</span>
-            <h3>Ma progression</h3>
-            <p>Retrouve tes résultats et suis tes progrès.</p>
-            <span class="dashboard-status">Bientôt disponible</span>
-        </article>
+            <!-- COMPÉTENCES -->
+            <section
+                class="dashboard-panel dashboard-skills"
+                id="dashboardSkills"
+            >
+
+                <h2>Mes compétences</h2>
+
+                <div class="skill-item">
+                    <span>🎧</span>
+                    <div>
+                        <strong>Compréhension orale</strong>
+                        <small>À évaluer</small>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <span>📖</span>
+                    <div>
+                        <strong>Compréhension écrite</strong>
+                        <small>À évaluer</small>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <span>🎙️</span>
+                    <div>
+                        <strong>Expression orale</strong>
+                        <small>À évaluer</small>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <span>🎓</span>
+                    <div>
+                        <strong>Grammaire</strong>
+                        <small>À évaluer</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RÉPARTITION -->
+            <section class="dashboard-panel dashboard-learning">
+
+                <h2>Mes apprentissages</h2>
+
+                <div class="learning-empty">
+                    <span>🌱</span>
+                    <strong>Ton parcours commence ici</strong>
+                    <p>
+                        Tes activités et tes statistiques
+                        seront affichées dans cet espace.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- MESSAGE FINAL -->
+            <div class="dashboard-final-banner">
+                <span>🚀</span>
+                <h2>Pratiquons l'anglais ensemble !</h2>
+                <p>Chaque petit progrès compte.</p>
+            </div>
+
+        </aside>
 
     </div>
 
