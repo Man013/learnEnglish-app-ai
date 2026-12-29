@@ -210,6 +210,11 @@ onAuthStateChanged(auth, async (user) => {
 
     }
 
+    // Restaurer le tableau de bord de l'administrateur connecté
+if (isAdmin) {
+    showDashboard();
+}
+
 });
 
 startButton.addEventListener("click", () => {
