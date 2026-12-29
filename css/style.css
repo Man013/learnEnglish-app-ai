@@ -1919,3 +1919,29 @@ body.auth-open main > section:not(#authSection) {
         padding: 23px;
     }
 }
+
+/* =========================================
+   ACCUEIL APRÈS CONNEXION
+   ========================================= */
+
+#home.dashboard-mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 75vh;
+    padding: 45px 5%;
+}
+
+#home.dashboard-mode .hero-content {
+    display: none !important;
+}
+
+#home.dashboard-mode .robot-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
