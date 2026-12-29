@@ -25,7 +25,41 @@
 
     <!-- NAVIGATION -->
     <!-- EN-TÊTE PRINCIPAL -->
+
+<!-- NAVIGATION PRINCIPALE -->
 <header class="header">
+
+    <!-- LOGO -->
+    <a href="#home" class="logo" aria-label="LearnEnglish AI - Accueil">
+        <span>LearnEnglish <strong>AI</strong></span>
+    </a>
+
+    <!-- MENU MOBILE -->
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="mainNavigation"
+    >
+        ☰
+    </button>
+
+    <!-- NAVIGATION : les 4 éléments demandés -->
+    <nav class="navigation" id="mainNavigation">
+        <a href="#home">Accueil</a>
+        <a href="#features">Nos fonctionnalités</a>
+        <a href="#library">Bibliothèque</a>
+
+        <button
+            class="auth-nav-button"
+            id="openAuthButton"
+            type="button"
+        >
+            Se connecter
+        </button>
+    </nav>
 
     <!-- BOUTON MODE CLAIR / SOMBRE -->
     <button
