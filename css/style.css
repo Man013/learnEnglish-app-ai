@@ -1785,3 +1785,137 @@ body.auth-open main > section:not(#authSection) {
     }
 
 }
+
+
+/* =========================================
+   TABLEAU DE BORD DE L'ÉLÈVE
+   ========================================= */
+
+.dashboard-section {
+    width: 100%;
+    min-height: 75vh;
+    padding: 65px 7%;
+    background: #f7f5fc;
+    color: #211536;
+}
+
+.dashboard-section[hidden] {
+    display: none !important;
+}
+
+.dashboard-header {
+    max-width: 1150px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.dashboard-header .eyebrow {
+    color: #8050d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dashboard-header h1 {
+    margin: 12px 0;
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.25;
+}
+
+.dashboard-header p {
+    color: #70677e;
+    font-size: 16px;
+}
+
+.dashboard-avatar {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: #ece4ff;
+    font-size: 42px;
+}
+
+.dashboard-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #eee8f8;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(45, 24, 75, 0.06);
+}
+
+.dashboard-icon {
+    font-size: 32px;
+}
+
+.dashboard-card h3 {
+    margin: 18px 0 10px;
+    font-size: 20px;
+}
+
+.dashboard-card p {
+    color: #70677e;
+    line-height: 1.6;
+}
+
+.dashboard-card button {
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #7041c7;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dashboard-card button:hover {
+    background: #5930a7;
+}
+
+.dashboard-status {
+    display: inline-block;
+    margin-top: 15px;
+    color: #8050d8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .dashboard-section {
+        padding: 45px 6%;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .dashboard-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+        font-size: 30px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dashboard-card {
+        padding: 23px;
+    }
+}
