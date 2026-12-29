@@ -249,15 +249,9 @@ startButton.addEventListener("click", () => {
 
 });
 
-// Retour à l'accueil
+// RETOUR AU TABLEAU DE BORD
 closeLearning.addEventListener("click", () => {
-
-    learningSection.hidden = true;
-
-    document.getElementById("home").scrollIntoView({
-        behavior: "smooth"
-    });
-
+    showDashboard();
 });
 
 /* =========================================
