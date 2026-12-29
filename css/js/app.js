@@ -82,41 +82,58 @@ openChatFromDashboard.addEventListener("click", () => {
     }, 500);
 });
 
-/* MENU MOBILE */
-const menuToggle = document.getElementById("menuToggle");
-const mainNavigation = document.getElementById("mainNavigation");
 
-if (menuToggle && mainNavigation) {
+/* =========================================
+   MENU RESPONSIVE DU DASHBOARD
+========================================= */
 
-    function closeMobileMenu() {
-        mainNavigation.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-        menuToggle.textContent = "☰";
+const dashboardMenuToggle = document.getElementById("dashboardMenuToggle");
+const dashboardNavigation = document.getElementById("dashboardNavigation");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+if (dashboardMenuToggle && dashboardNavigation && dashboardSidebar) {
+
+    function closeDashboardMenu() {
+        dashboardSidebar.classList.remove("active");
+
+        dashboardMenuToggle.setAttribute("aria-expanded", "false");
+        dashboardMenuToggle.setAttribute("aria-label", "Ouvrir le menu");
+        dashboardMenuToggle.textContent = "☰";
     }
 
-    menuToggle.addEventListener("click", () => {
-        const isOpen = mainNavigation.classList.toggle("is-open");
+    dashboardMenuToggle.addEventListener("click", () => {
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute(
+        const isOpen = dashboardSidebar.classList.toggle("active");
+
+        dashboardMenuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        dashboardMenuToggle.setAttribute(
             "aria-label",
             isOpen ? "Fermer le menu" : "Ouvrir le menu"
         );
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        dashboardMenuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    mainNavigation.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", closeMobileMenu);
+    dashboardNavigation.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", () => {
+            closeDashboardMenu();
+        });
+
     });
 
-    const mobileAuthButton = mainNavigation.querySelector("#openAuthButton");
+    window.addEventListener("resize", () => {
 
-    if (mobileAuthButton) {
-        mobileAuthButton.addEventListener("click", closeMobileMenu);
-    }
+        if (window.innerWidth > 900) {
+            closeDashboardMenu();
+        }
+
+    });
 }
-
 
 /* =========================================
    GESTION DU THÈME
