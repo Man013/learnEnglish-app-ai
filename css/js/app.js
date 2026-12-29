@@ -460,18 +460,12 @@ authMessage.textContent = "Bienvenue dans ton espace d'apprentissage !";
 authSection.hidden = true;
 document.body.classList.remove("auth-open");
 
-showDashboard();
-
-robotAvatar.textContent = "👋";
-
 learningSection.scrollIntoView({
     behavior: "smooth",
     block: "start"
 });
 
-setTimeout(() => {
-    chatInput.focus();
-}, 500);
+setTimeout(() => chatInput.focus(), 500);
 
     } catch (error) {
 
