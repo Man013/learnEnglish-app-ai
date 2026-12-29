@@ -431,12 +431,11 @@ if (!isAdmin) {
     return;
 }
 
-authMessage.textContent = "Bienvenue, administrateur !";
-
+authMessage.textContent = "Bienvenue dans ton espace d'apprentissage !";
 authSection.hidden = true;
 document.body.classList.remove("auth-open");
 
-learningSection.hidden = false;
+showDashboard();
 
 robotAvatar.textContent = "👋";
 
