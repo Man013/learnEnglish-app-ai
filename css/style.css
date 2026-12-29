@@ -1945,3 +1945,641 @@ body.auth-open main > section:not(#authSection) {
     align-items: center;
     text-align: center;
 }
+
+
+/* =========================================
+   NOUVEAU DASHBOARD LEARNENGLISH APP AI
+   DESIGN PREMIUM VIOLET & BLEU
+   ========================================= */
+
+.dashboard-section {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px;
+    background: #100b29;
+    color: #ffffff;
+}
+
+.dashboard-section[hidden] {
+    display: none !important;
+}
+
+.dashboard-layout {
+    width: 100%;
+    max-width: 1700px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 320px;
+    gap: 22px;
+    align-items: start;
+}
+
+/* BARRE LATÉRALE */
+
+.dashboard-sidebar {
+    min-height: 100%;
+    padding: 24px 18px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, #21104f, #160d36);
+    border: 1px solid rgba(153, 105, 255, 0.18);
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 45px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.dashboard-brand strong {
+    color: #a45aff;
+}
+
+.brand-icon {
+    color: #a45aff;
+    font-size: 32px;
+}
+
+.dashboard-nav {
+    display: grid;
+    gap: 12px;
+}
+
+.dashboard-nav a {
+    display: block;
+    padding: 14px 13px;
+    border-radius: 12px;
+    color: #d9d1f4;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a.active {
+    color: white;
+    background: linear-gradient(110deg, #7625f5, #4b19d7);
+    box-shadow: 0 8px 20px rgba(104, 38, 235, 0.25);
+}
+
+.dashboard-sidebar-card {
+    margin-top: 65px;
+    padding: 20px 15px;
+    text-align: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #36116f, #5819b9);
+}
+
+.dashboard-sidebar-card span {
+    font-size: 35px;
+}
+
+.dashboard-sidebar-card h3 {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.dashboard-sidebar-card p {
+    color: #d5c7f6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* CONTENU CENTRAL */
+
+.dashboard-main {
+    min-width: 0;
+}
+
+.dashboard-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-eyebrow {
+    color: #a77aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dashboard-topbar h1 {
+    margin: 8px 0;
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.dashboard-topbar p {
+    margin: 0;
+    color: #aaa0c9;
+    font-size: 14px;
+}
+
+.dashboard-logout {
+    padding: 11px 15px;
+    border: 1px solid #6840a7;
+    border-radius: 12px;
+    background: #241545;
+    color: white;
+    cursor: pointer;
+}
+
+/* BANNIÈRE ALEX */
+
+.dashboard-teacher-banner {
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #8b13e8, #4012c9 65%, #2824e8);
+    box-shadow: 0 12px 30px rgba(91, 27, 220, 0.2);
+}
+
+.dashboard-teacher-robot {
+    font-size: clamp(65px, 8vw, 105px);
+    flex-shrink: 0;
+}
+
+.dashboard-teacher-content {
+    min-width: 0;
+}
+
+.dashboard-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.dashboard-online span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #40ef9a;
+    box-shadow: 0 0 12px #40ef9a;
+}
+
+.dashboard-teacher-content h2 {
+    margin: 12px 0 7px;
+    font-size: clamp(18px, 2vw, 24px);
+}
+
+.dashboard-teacher-content p {
+    margin: 0 0 15px;
+    color: #eee4ff;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.dashboard-teacher-content button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: #5715c5;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* CARTES STATISTIQUES */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.dashboard-stat {
+    min-width: 0;
+    padding: 17px 14px;
+    border-radius: 18px;
+    color: white;
+}
+
+.dashboard-stat > span {
+    font-size: 25px;
+}
+
+.dashboard-stat p {
+    margin: 13px 0 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-stat strong {
+    display: block;
+    font-size: clamp(19px, 2vw, 27px);
+}
+
+.dashboard-stat small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    opacity: 0.85;
+}
+
+.stat-purple {
+    background: linear-gradient(140deg, #9626f4, #4911c9);
+}
+
+.stat-blue {
+    background: linear-gradient(140deg, #168df7, #1742d7);
+}
+
+.stat-green {
+    background: linear-gradient(140deg, #48d93c, #149c62);
+}
+
+.stat-orange {
+    background: linear-gradient(140deg, #ffad18, #f05a0a);
+}
+
+/* PANNEAUX */
+
+.dashboard-panel {
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(157, 119, 255, 0.16);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #211743, #17102f);
+}
+
+.dashboard-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.dashboard-panel-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-panel h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.dashboard-section-icon {
+    font-size: 22px;
+}
+
+.dashboard-period {
+    padding: 8px 11px;
+    border-radius: 20px;
+    background: #34235d;
+    color: #d8c8ff;
+    font-size: 11px;
+}
+
+/* PROGRESSION */
+
+.dashboard-chart-placeholder {
+    min-height: 190px;
+    display: flex;
+    gap: 15px;
+}
+
+.chart-line {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px 0;
+    color: #b9acd9;
+    font-size: 11px;
+}
+
+.chart-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-left: 1px solid rgba(180, 155, 255, 0.15);
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 36px,
+        rgba(180, 155, 255, 0.1) 37px
+    );
+    text-align: center;
+}
+
+.chart-empty span {
+    font-size: 30px;
+}
+
+.chart-empty strong {
+    font-size: 14px;
+}
+
+.chart-empty p {
+    max-width: 280px;
+    color: #aaa0c9;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ENTRAÎNEMENTS */
+
+.dashboard-training-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.training-card {
+    min-width: 0;
+    padding: 17px 12px;
+    border-radius: 17px;
+    color: white;
+}
+
+.training-card > span {
+    font-size: 25px;
+}
+
+.training-card h3 {
+    margin: 13px 0 6px;
+    font-size: 14px;
+}
+
+.training-card p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.training-purple {
+    background: linear-gradient(145deg, #971cf4, #5710d6);
+}
+
+.training-blue {
+    background: linear-gradient(145deg, #178df6, #1948d8);
+}
+
+.training-orange {
+    background: linear-gradient(145deg, #ffad19, #ef620b);
+}
+
+.training-green {
+    background: linear-gradient(145deg, #4bdc45, #159e62);
+}
+
+/* PANNEAU DROIT */
+
+.dashboard-right {
+    min-width: 0;
+}
+
+.dashboard-profile {
+    padding: 22px 18px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(157, 119, 255, 0.2);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #251746, #17102f);
+}
+
+.dashboard-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.dashboard-profile-avatar {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #5423b5;
+    font-size: 25px;
+}
+
+.dashboard-profile-heading h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.dashboard-profile-heading p {
+    margin: 0;
+    color: #b9acd9;
+    font-size: 11px;
+}
+
+.dashboard-level {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(180, 155, 255, 0.16);
+}
+
+.dashboard-level span {
+    color: #b9acd9;
+    font-size: 11px;
+}
+
+.dashboard-level strong {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #6c22df;
+    font-size: 12px;
+}
+
+/* COMPÉTENCES */
+
+.dashboard-skills h2,
+.dashboard-learning h2 {
+    margin-bottom: 20px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.skill-item > span {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #34205e;
+    font-size: 19px;
+}
+
+.skill-item strong {
+    display: block;
+    font-size: 11px;
+}
+
+.skill-item small {
+    display: block;
+    margin-top: 5px;
+    color: #a99bc8;
+    font-size: 10px;
+}
+
+/* APPRENTISSAGES */
+
+.learning-empty {
+    padding: 15px;
+    text-align: center;
+}
+
+.learning-empty span {
+    font-size: 35px;
+}
+
+.learning-empty strong {
+    display: block;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.learning-empty p {
+    color: #b9acd9;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* BANNIÈRE FINALE */
+
+.dashboard-final-banner {
+    padding: 23px 16px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #7815e8, #3d19c8);
+    text-align: center;
+}
+
+.dashboard-final-banner > span {
+    font-size: 35px;
+}
+
+.dashboard-final-banner h2 {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.dashboard-final-banner p {
+    margin: 0;
+    color: #e5d9ff;
+    font-size: 11px;
+}
+
+/* ADAPTATION TABLETTE */
+
+@media (max-width: 1200px) {
+    .dashboard-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .dashboard-right {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .dashboard-right > * {
+        margin-bottom: 0;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ADAPTATION MOBILE */
+
+@media (max-width: 760px) {
+    .dashboard-section {
+        padding: 15px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dashboard-sidebar {
+        padding: 17px;
+        min-height: auto;
+    }
+
+    .dashboard-brand {
+        margin-bottom: 18px;
+    }
+
+    .dashboard-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .dashboard-nav a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .dashboard-sidebar-card {
+        display: none;
+    }
+
+    .dashboard-topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-teacher-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .dashboard-teacher-robot {
+        font-size: 65px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-training-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-right {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel {
+        padding: 16px;
+    }
+}
+
