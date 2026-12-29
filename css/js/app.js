@@ -182,8 +182,9 @@ onAuthStateChanged(auth, async (user) => {
     isAdmin = false;
 
     if (!user) {
-        return;
-    }
+    showPublicHome();
+    return;
+}
 
     try {
 
