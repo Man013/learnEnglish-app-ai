@@ -3246,4 +3246,98 @@ body.auth-open main > section:not(#authSection) {
 }
 
 
+/* =====================================
+   CARTES STATISTIQUES - FORMAT HORIZONTAL
+===================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.dashboard-stat {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 16px;
+    align-content: center;
+
+    width: 100%;
+    min-height: 125px;
+    box-sizing: border-box;
+    padding: 20px !important;
+
+    border-radius: 16px;
+    background: #20212f !important;
+    border: 1px solid #343545 !important;
+}
+
+/* Icône à gauche */
+
+.dashboard-stat > span {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    width: 46px;
+    height: 46px;
+    margin: 0;
+
+    align-self: center;
+    border-radius: 13px;
+    font-size: 20px;
+}
+
+/* Informations à droite */
+
+.dashboard-stat p {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 5px;
+    font-size: 13px;
+}
+
+.dashboard-stat strong {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 5px;
+    font-size: 23px;
+    white-space: nowrap;
+}
+
+.dashboard-stat small {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 12px;
+}
+
+/* Survol élégant */
+
+.dashboard-stat:hover {
+    transform: translateY(-5px);
+    border-color: #19b99a !important;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard-stat:hover > span {
+    transform: scale(1.1);
+}
+
+/* Tablettes et téléphones */
+
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-stat {
+        min-height: 110px;
+    }
+}
+
+
+
 
