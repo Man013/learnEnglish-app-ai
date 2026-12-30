@@ -3084,3 +3084,166 @@ body.auth-open main > section:not(#authSection) {
 }
 
 
+/* =====================================
+   STATISTIQUES HORIZONTALES ET ANIMÉES
+===================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.dashboard-stat {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 12px;
+    align-content: center;
+
+    min-height: 135px;
+    padding: 20px 16px !important;
+
+    background: #20212f !important;
+    border: 1px solid #343545 !important;
+    border-radius: 15px;
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Icône à gauche */
+
+.dashboard-stat > span {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    width: 42px;
+    height: 42px;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #29332f !important;
+    color: #19b99a !important;
+    border-radius: 12px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Titres et valeurs */
+
+.dashboard-stat p {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 0 0 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a5a7b5 !important;
+}
+
+.dashboard-stat strong {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: #f1f2f7 !important;
+}
+
+.dashboard-stat small {
+    grid-column: 2;
+    grid-row: 3;
+
+    font-size: 11px;
+    color: #9295a5 !important;
+}
+
+/* Animation au survol */
+
+.dashboard-stat:hover {
+    transform: translateY(-5px);
+    border-color: #19b99a !important;
+    background: #252735 !important;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(25, 185, 154, 0.08);
+}
+
+.dashboard-stat:hover > span {
+    background: #24483f !important;
+    transform: scale(1.08);
+}
+
+/* Animation douce à l'apparition */
+
+.dashboard-stat {
+    animation: dashboardCardAppear 0.55s ease both;
+}
+
+.dashboard-stat:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.dashboard-stat:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.dashboard-stat:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+@keyframes dashboardCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablettes */
+
+@media (max-width: 1100px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Téléphones */
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .dashboard-stat {
+        min-height: 115px;
+    }
+}
+
+/* Respect des préférences d'animation */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-stat {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+
