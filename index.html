@@ -520,7 +520,17 @@
 <div class="dashboard-profile sidebar-profile">
 
     <div class="dashboard-profile-heading">
-        <div class="dashboard-profile-avatar">👤</div>
+        <div class="dashboard-profile-avatar" id="dashboardProfileAvatar">
+            <span id="dashboardProfileInitials">MA</span>
+            <img id="dashboardProfileImage" alt="Photo de profil" hidden>
+
+        <input
+        type="file"
+        id="dashboardProfileUpload"
+        accept="image/*"
+        hidden
+    >
+</div>
 
         <div>
             <h2>Mon profil</h2>
