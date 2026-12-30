@@ -2468,7 +2468,7 @@ body.auth-open main > section:not(#authSection) {
 .dashboard-final-banner {
     padding: 23px 16px;
     border-radius: 20px;
-    background: linear-gradient(120deg, #7815e8, #3d19c8);
+    background: #20212f; /* linear-gradient(120deg, #7815e8, #3d19c8);*/
     text-align: center;
 }
 
