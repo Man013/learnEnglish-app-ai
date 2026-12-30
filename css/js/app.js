@@ -261,8 +261,10 @@ themeButton.addEventListener("click", () => {
    ========================================= */
 
 let currentUser = null;
-// Éléments du profil
-const dashboardProfileName = document.getElementById("dashboardProfileName");
+// ÉLÉMENTS DU PROFIL
+const dashboardProfileRole = document.getElementById("dashboardProfileRole");
+const dashboardFirstName = document.getElementById("dashboardFirstName");
+const dashboardLastName = document.getElementById("dashboardLastName");
 const dashboardProfileInitials = document.getElementById("dashboardProfileInitials");
 const dashboardProfileAvatar = document.getElementById("dashboardProfileAvatar");
 const dashboardProfileImage = document.getElementById("dashboardProfileImage");
@@ -369,21 +371,65 @@ let isAdmin = false;
 onAuthStateChanged(auth, async (user) => {
 
     currentUser = user;
-    // AFFICHER LE NOM DE L'ÉLÈVE
-        if (user && user.email) {
-            const userName = user.email.split("@")[0];
+    
+// AFFICHER ET SAUVEGARDER L'IDENTITÉ DE L'ÉLÈVE
+if (user && user.uid) {
 
-            dashboardProfileName.textContent = userName;
+    const profileStorageKey = `learnEnglishProfile_${user.uid}`;
 
-            const initials = userName
-                .split(/[._-]/)
-                .map(part => part.charAt(0))
-                .join("")
-                .substring(0, 2)
-                .toUpperCase();
+    let savedProfile = {};
 
-            dashboardProfileInitials.textContent = initials;
+    try {
+        savedProfile = JSON.parse(
+            localStorage.getItem(profileStorageKey) || "{}"
+        );
+    } catch (error) {
+        console.error("Erreur de lecture du profil :", error);
+    }
+
+    // Restaurer le prénom et le nom
+    dashboardFirstName.value = savedProfile.firstName || "";
+    dashboardLastName.value = savedProfile.lastName || "";
+
+    // Afficher les initiales
+    function updateProfileInitials() {
+        const firstName = dashboardFirstName.value.trim();
+        const lastName = dashboardLastName.value.trim();
+
+        const initials = (firstName.charAt(0) + lastName.charAt(0))
+            .toUpperCase();
+
+        dashboardProfileInitials.textContent =
+            initials || user.email?.charAt(0).toUpperCase() || "?";
+    }
+
+    updateProfileInitials();
+
+    // Sauvegarder automatiquement les modifications
+    function saveStudentProfile() {
+        const profile = {
+            firstName: dashboardFirstName.value.trim(),
+            lastName: dashboardLastName.value.trim()
+        };
+
+        try {
+            localStorage.setItem(
+                profileStorageKey,
+                JSON.stringify(profile)
+            );
+
+            updateProfileInitials();
+        } catch (error) {
+            console.error("Erreur de sauvegarde du profil :", error);
+            alert("Impossible de sauvegarder les informations.");
         }
+    }
+
+    dashboardFirstName.addEventListener("input", saveStudentProfile);
+    dashboardLastName.addEventListener("input", saveStudentProfile);
+
+    // Afficher le rôle du compte
+}
  
     isAdmin = false;
 
@@ -417,6 +463,9 @@ onAuthStateChanged(auth, async (user) => {
 
     }
 
+    // Afficher le rôle du compte
+    dashboardProfileRole.textContent = isAdmin ? "Admin" : "Student";
+    
     // Afficher directement le dashboard
     showDashboard();
 
