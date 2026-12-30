@@ -2662,3 +2662,8 @@ body.auth-open main > section:not(#authSection) {
     }
 }
 
+/* Respecter le masquage des sections */
+[hidden] {
+    display: none !important;
+}
+
