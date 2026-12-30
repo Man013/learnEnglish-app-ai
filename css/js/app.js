@@ -74,6 +74,48 @@ function showDashboardSection(sectionToShow) {
     });
 }
 
+// NAVIGATION ENTRE LES RUBRIQUES DU TABLEAU DE BORD
+dashboardNavigation.addEventListener("click", (event) => {
+
+    const link = event.target.closest("a");
+
+    if (!link) return;
+
+    event.preventDefault();
+
+    // Retirer la sélection de tous les menus
+    dashboardNavigation.querySelectorAll("a").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    // Sélectionner le menu cliqué
+    link.classList.add("active");
+
+    // Afficher la rubrique correspondante
+    const destination = link.getAttribute("href");
+
+    if (destination === "#dashboardSection") {
+        dashboardCourses.hidden = true;
+        dashboardLibrary.hidden = true;
+        dashboardExercises.hidden = true;
+        dashboardSkills.hidden = false;
+
+        dashboardSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } else if (destination === "#dashboardCourses") {
+        showDashboardSection(dashboardCourses);
+
+    } else if (destination === "#dashboardLibrary") {
+        showDashboardSection(dashboardLibrary);
+
+    } else if (destination === "#dashboardExercises") {
+        showDashboardSection(dashboardExercises);
+    }
+});
+
 // REVENIR À L'ACCUEIL PUBLIC
 function showPublicHome() {
     dashboardSection.hidden = true;
