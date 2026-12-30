@@ -3487,5 +3487,24 @@ body.auth-loading {
     visibility: hidden;
 }
 
+/* =====================================
+   BARRE LATÉRALE TOUJOURS VISIBLE
+===================================== */
+
+@media (min-width: 901px) {
+
+    .dashboard-sidebar {
+        position: sticky;
+        top: 24px;
+        align-self: start;
+
+        height: calc(100vh - 48px);
+        max-height: calc(100vh - 48px);
+
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+}
 
 
