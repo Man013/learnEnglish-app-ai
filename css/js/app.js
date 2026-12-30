@@ -188,6 +188,7 @@ themeButton.addEventListener("click", () => {
    OUVRIR L'ESPACE D'APPRENTISSAGE
    ========================================= */
 
+
 /* =========================================
    SURVEILLANCE DE LA CONNEXION FIREBASE
    ========================================= */
@@ -201,9 +202,10 @@ onAuthStateChanged(auth, async (user) => {
     isAdmin = false;
 
     if (!user) {
-    showPublicHome();
-    return;
-}
+        showPublicHome();
+        document.body.classList.remove("auth-loading");
+        return;
+    }
 
     try {
 
@@ -229,10 +231,11 @@ onAuthStateChanged(auth, async (user) => {
 
     }
 
-    // Afficher le dashboard à tout utilisateur connecté
-if (user) {
+    // Afficher directement le dashboard
     showDashboard();
-}
+
+    // Réafficher l'application après vérification
+    document.body.classList.remove("auth-loading");
 
 });
 
