@@ -273,7 +273,19 @@ const dashboardProfileUpload = document.getElementById("dashboardProfileUpload")
     dashboardProfileUpload.click();
 });
 
-// AFFICHER LA PHOTO DE PROFIL SÉLECTIONNÉE
+
+// AFFICHER ET SAUVEGARDER LA PHOTO DE PROFIL
+const profilePhotoStorageKey = "learnEnglishProfilePhoto";
+
+// Restaurer la photo enregistrée
+const savedProfilePhoto = localStorage.getItem(profilePhotoStorageKey);
+
+if (savedProfilePhoto) {
+    dashboardProfileImage.src = savedProfilePhoto;
+    dashboardProfileImage.hidden = false;
+    dashboardProfileInitials.hidden = true;
+}
+
 dashboardProfileUpload.addEventListener("change", (event) => {
 
     const file = event.target.files[0];
@@ -283,6 +295,7 @@ dashboardProfileUpload.addEventListener("change", (event) => {
     // Vérifier que le fichier est une image
     if (!file.type.startsWith("image/")) {
         alert("Veuillez sélectionner une image.");
+        dashboardProfileUpload.value = "";
         return;
     }
 
@@ -296,10 +309,56 @@ dashboardProfileUpload.addEventListener("change", (event) => {
     const reader = new FileReader();
 
     reader.onload = () => {
-        dashboardProfileImage.src = reader.result;
 
-        dashboardProfileImage.hidden = false;
-        dashboardProfileInitials.hidden = true;
+        const image = new Image();
+
+        image.onload = () => {
+
+            // Réduire la photo pour économiser l'espace
+            const canvas = document.createElement("canvas");
+            const maxSize = 800;
+
+            const scale = Math.min(
+                1,
+                maxSize / Math.max(image.width, image.height)
+            );
+
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+
+            const context = canvas.getContext("2d");
+
+            context.drawImage(
+                image,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            const compressedPhoto = canvas.toDataURL("image/jpeg", 0.8);
+
+            try {
+                localStorage.setItem(
+                    profilePhotoStorageKey,
+                    compressedPhoto
+                );
+
+                dashboardProfileImage.src = compressedPhoto;
+                dashboardProfileImage.hidden = false;
+                dashboardProfileInitials.hidden = true;
+
+            } catch (error) {
+                console.error("Erreur de sauvegarde :", error);
+                alert("Impossible de sauvegarder cette photo. Essaie une image plus petite.");
+            }
+        };
+
+        image.onerror = () => {
+            alert("Impossible de lire cette image.");
+        };
+
+        image.src = reader.result;
     };
 
     reader.readAsDataURL(file);
