@@ -265,15 +265,6 @@ startButton.addEventListener("click", () => {
         "Ton professeur virtuel te salue"
     );
 
-    learningSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    setTimeout(() => {
-        chatInput.focus();
-    }, 500);
-
 });
 
 // RETOUR AU TABLEAU DE BORD
