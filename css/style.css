@@ -2596,43 +2596,69 @@ body.auth-open main > section:not(#authSection) {
 @media (max-width: 900px) {
 
     .dashboard-menu-toggle {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    display: flex !important;
 
-        width: 44px;
-        height: 44px;
+    position: fixed !important;
+    top: 15px !important;
+    left: 15px !important;
 
-        border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 12px;
+    width: 48px;
+    height: 48px;
 
-        background: #241344;
-        color: white;
+    align-items: center;
+    justify-content: center;
 
-        font-size: 24px;
-        cursor: pointer;
+    z-index: 2000 !important;
 
-        position: fixed;
-        top: 20px;
-        left: 20px;
-        z-index: 1001;
-    }
+    background: #19b99a;
+    color: #11121a;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 25px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+   }
 
     .dashboard-sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
+    position: fixed !important;
 
-        width: 280px;
-        height: 100vh;
+    top: 0;
+    left: 0;
 
-        z-index: 1000;
+    width: 285px;
+    max-width: 85vw;
 
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
+    height: 100vh;
+    height: 100dvh;
 
-        overflow-y: auto;
-    }
+    padding: 80px 18px 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #191a27 !important;
+
+    border-radius: 0 20px 20px 0;
+    border: 1px solid #292a38;
+
+    z-index: 1500;
+
+    transform: translateX(-110%);
+    transition: transform 0.3s ease;
+    box-sizing: border-box;
+}
+
+.dashboard-sidebar.active {
+    transform: translateX(0);
+}
 
     .dashboard-sidebar.active {
         transform: translateX(0);
