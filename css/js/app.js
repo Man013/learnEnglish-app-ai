@@ -261,11 +261,71 @@ themeButton.addEventListener("click", () => {
    ========================================= */
 
 let currentUser = null;
+// Éléments du profil
+const dashboardProfileName = document.getElementById("dashboardProfileName");
+const dashboardProfileInitials = document.getElementById("dashboardProfileInitials");
+const dashboardProfileAvatar = document.getElementById("dashboardProfileAvatar");
+const dashboardProfileImage = document.getElementById("dashboardProfileImage");
+const dashboardProfileUpload = document.getElementById("dashboardProfileUpload");
+
+// CHOISIR UNE PHOTO DE PROFIL
+    dashboardProfileAvatar.addEventListener("click", () => {
+    dashboardProfileUpload.click();
+});
+
+// AFFICHER LA PHOTO DE PROFIL SÉLECTIONNÉE
+dashboardProfileUpload.addEventListener("change", (event) => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    // Vérifier que le fichier est une image
+    if (!file.type.startsWith("image/")) {
+        alert("Veuillez sélectionner une image.");
+        return;
+    }
+
+    // Limiter la taille à 5 Mo
+    if (file.size > 5 * 1024 * 1024) {
+        alert("La photo ne doit pas dépasser 5 Mo.");
+        dashboardProfileUpload.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+        dashboardProfileImage.src = reader.result;
+
+        dashboardProfileImage.hidden = false;
+        dashboardProfileInitials.hidden = true;
+    };
+
+    reader.readAsDataURL(file);
+});
+
 let isAdmin = false;
 
 onAuthStateChanged(auth, async (user) => {
 
     currentUser = user;
+    // AFFICHER LE NOM DE L'ÉLÈVE
+        if (user && user.email) {
+            const userName = user.email.split("@")[0];
+
+            dashboardProfileName.textContent = userName;
+
+            const initials = userName
+                .split(/[._-]/)
+                .map(part => part.charAt(0))
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+            dashboardProfileInitials.textContent = initials;
+        }
+ 
     isAdmin = false;
 
     if (!user) {
