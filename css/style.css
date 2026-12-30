@@ -3443,3 +3443,41 @@ body.auth-open main > section:not(#authSection) {
         margin-top: 18px;
     }
 }
+
+
+/* =====================================
+   BARRE LATÉRALE SANS CADRES
+===================================== */
+
+/* Bloc encouragement */
+.dashboard-sidebar-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 18px 8px !important;
+}
+
+/* Bloc profil */
+.sidebar-profile {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 18px 8px !important;
+}
+
+/* Supprimer l'effet de cadre au survol */
+.dashboard-sidebar-card:hover,
+.sidebar-profile:hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Conserver le niveau dans un affichage discret */
+.sidebar-profile .dashboard-level {
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 0 !important;
+}
+
