@@ -3482,3 +3482,10 @@ body.auth-open main > section:not(#authSection) {
 }
 
 
+/* Attendre la vérification de la session Firebase */
+body.auth-loading {
+    visibility: hidden;
+}
+
+
+
