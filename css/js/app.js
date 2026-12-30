@@ -154,7 +154,6 @@ openChatFromDashboard.addEventListener("click", () => {
 ========================================= */
 
 const dashboardMenuToggle = document.getElementById("dashboardMenuToggle");
-const dashboardNavigation = document.getElementById("dashboardNavigation");
 const dashboardSidebar = document.querySelector(".dashboard-sidebar");
 
 if (dashboardMenuToggle && dashboardNavigation && dashboardSidebar) {
