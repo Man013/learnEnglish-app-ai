@@ -28,6 +28,14 @@ const dashboardSection = document.getElementById("dashboardSection");
 const dashboardLogoutButton = document.getElementById("dashboardLogoutButton");
 const openChatFromDashboard = document.getElementById("openChatFromDashboard");
 
+// NAVIGATION DU TABLEAU DE BORD
+const dashboardNavigation = document.getElementById("dashboardNavigation");
+
+const dashboardCourses = document.getElementById("dashboardCourses");
+const dashboardLibrary = document.getElementById("dashboardLibrary");
+const dashboardExercises = document.getElementById("dashboardExercises");
+const dashboardSkills = document.getElementById("dashboardSkills");
+
 // Sections de la page d'accueil
 const homeSection = document.getElementById("home");
 const featuresSection = document.getElementById("features");
@@ -43,6 +51,24 @@ function showDashboard() {
     dashboardSection.hidden = false;
 
     dashboardSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// AFFICHER UNE SECTION DU TABLEAU DE BORD
+function showDashboardSection(sectionToShow) {
+
+    // Masquer les sections du tableau de bord
+    dashboardCourses.hidden = true;
+    dashboardLibrary.hidden = true;
+    dashboardExercises.hidden = true;
+    dashboardSkills.hidden = true;
+
+    // Afficher la section sélectionnée
+    sectionToShow.hidden = false;
+
+    sectionToShow.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
