@@ -3339,5 +3339,110 @@ body.auth-open main > section:not(#authSection) {
 }
 
 
+/* =====================================
+   PROFIL DANS LA BARRE LATÉRALE
+===================================== */
+
+.sidebar-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    margin-top: 22px;
+    padding: 18px 15px;
+
+    background: #20212f !important;
+    border: 1px solid #343545 !important;
+    border-radius: 15px;
+
+    transition: border-color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.sidebar-profile:hover {
+    border-color: #19b99a !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-profile .dashboard-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-profile .dashboard-profile-avatar {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #29332f !important;
+    color: #19b99a !important;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.sidebar-profile .dashboard-profile-heading h2 {
+    color: #f1f2f7 !important;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.sidebar-profile .dashboard-profile-heading p {
+    color: #9295a5 !important;
+    font-size: 11px;
+    margin: 0;
+}
+
+.sidebar-profile .dashboard-level {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+    background: #191a27 !important;
+    border-radius: 10px;
+}
+
+.sidebar-profile .dashboard-level span {
+    color: #9295a5 !important;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar-profile .dashboard-level strong {
+    color: #19b99a !important;
+    font-size: 20px;
+}
+
+/* Bouton de déconnexion */
+
+.sidebar-profile .sidebar-logout {
+    width: 100%;
+    margin-top: 0;
+    text-align: center;
+    justify-content: center;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.sidebar-profile .sidebar-logout:hover {
+    background: #29332f !important;
+    color: #19b99a !important;
+    border-color: #19b99a !important;
+}
+
+/* Ajustement mobile */
+
+@media (max-width: 760px) {
+    .sidebar-profile {
+        margin-top: 18px;
+    }
+}
+
 
 
